@@ -58,3 +58,74 @@ footer {
     text-align: center;
     padding: 20px;
 }
+/* CYBERRAKSHAK COVER PAGE */
+
+.cover-page {
+    min-height: 100vh;
+    background: radial-gradient(circle, #123b70, #071a35, #020817);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.cover-content {
+    max-width: 850px;
+}
+
+.cover-icon {
+    font-size: 85px;
+    margin-bottom: 15px;
+}
+
+.cover-content h1 {
+    font-size: 58px;
+    letter-spacing: 6px;
+    color: #00d9ff;
+}
+
+.cover-content h2 {
+    font-size: 28px;
+    color: white;
+}
+
+.cover-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #c5d9f5;
+}
+
+.cover-content h3 {
+    color: #00d9ff;
+    letter-spacing: 3px;
+    margin: 30px 0;
+}
+
+.start-btn {
+    display: inline-block;
+    background: #00c8ff;
+    color: #00152d;
+    padding: 15px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cover-content .cover-footer {
+    margin-top: 45px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .cover-content h1 {
+        font-size: 34px;
+        letter-spacing: 3px;
+    }
+
+    .cover-content h2 {
+        font-size: 21px;
+    }
+}
