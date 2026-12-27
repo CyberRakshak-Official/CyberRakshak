@@ -64,7 +64,8 @@ function checkVoice() {
 }
 
 // 4. FACE IMAGE UPLOAD
-function checkFace() {
+
+async function checkFace() {
     const file = document.getElementById("faceFile").files[0];
     const result = document.getElementById("faceResult");
 
@@ -73,10 +74,78 @@ function checkFace() {
         return;
     }
 
-    result.innerText =
-        "Image uploaded successfully: " + file.name +
-        ". AI deepfake detection is not connected yet.";
+    result.innerText = "Loading AI model... Please wait.";
+
+    try {
+        if (typeof ort === "undefined") {
+            throw new Error("ONNX Runtime is not loaded.");
+        }
+
+        const model = await ort.InferenceSession.create(
+            "models/model_q4f16.onnx"
+        );
+
+        const image = new Image();
+        image.src = URL.createObjectURL(file);
+
+        await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = reject;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 224;
+        canvas.height = 224;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(image, 0, 0, 224, 224);
+
+        const pixels = ctx.getImageData(0, 0, 224, 224).data;
+        const input = new Float32Array(1 * 3 * 224 * 224);
+
+        for (let i = 0; i < 224 * 224; i++) {
+            input[i] = (pixels[i * 4] / 255 - 0.5) / 0.5;
+            input[224 * 224 + i] =
+                (pixels[i * 4 + 1] / 255 - 0.5) / 0.5;
+            input[2 * 224 * 224 + i] =
+                (pixels[i * 4 + 2] / 255 - 0.5) / 0.5;
+        }
+
+        const tensor = new ort.Tensor("float32", input, [1, 3, 224, 224]);
+
+        const inputName = model.inputNames[0];
+        const outputName = model.outputNames[0];
+
+        const output = await model.run({
+            [inputName]: tensor
+        });
+
+        const scores = output[outputName].data;
+        const maxScore = Math.max(...scores);
+        const probabilities = Array.from(scores, x =>
+            Math.exp(x - maxScore)
+        );
+        const total = probabilities.reduce((a, b) => a + b, 0);
+
+        const real = probabilities[0] / total * 100;
+        const fake = probabilities[1] / total * 100;
+
+        result.innerText =
+            "AI Analysis Complete\n" +
+            "Realism: " + real.toFixed(2) + "%\n" +
+            "Deepfake: " + fake.toFixed(2) + "%\n" +
+            "Prediction: " +
+            (fake > real ? "Possible Deepfake" : "Possible Real Image") +
+            "\nThis is an AI estimate, not proof of authenticity.";
+
+        URL.revokeObjectURL(image.src);
+
+    } catch (error) {
+        result.innerText = "AI Detection Error: " + error.message;
+        console.error(error);
+    }
 }
+
 
 // 5. REPORT A SCAM
 function reportScam() {
