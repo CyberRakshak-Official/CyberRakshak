@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberRakshak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>CyberRakshak</h1>
+    <p>Your Digital Safety Partner</p>
+    <p>Verify Before You Trust. Stay Safe, Stay Secure.</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#tools">Safety Tools</a>
+    <a href="#voice">Voice Protection</a>
+    <a href="#face">Face Protection</a>
+    <a href="#report">Report Scam</a>
+    <a href="#admin">Admin</a>
+</nav>
+
+<section id="home">
+    <h2>Stay Safe in the Digital World</h2>
+    <p>
+        Protect yourself from online fraud, voice cloning
+        and fake identity manipulation.
+    </p>
+</section>
+
+<section id="tools">
+    <h2>Cyber Safety Tools</h2>
+
+    <h3>URL Checker</h3>
+    <input id="url" placeholder="Enter website link">
+    <button onclick="checkURL()">Check URL</button>
+    <p id="urlResult"></p>
+
+    <h3>SMS Checker</h3>
+    <textarea id="sms"
+        placeholder="Paste suspicious message"></textarea>
+    <button onclick="checkSMS()">Check Message</button>
+    <p id="smsResult"></p>
+</section>
+
+<section id="voice">
+    <h2>Voice Cloning Protection</h2>
+    <p>
+        Upload an audio recording for voice safety analysis.
+    </p>
+
+    <input type="file" id="voiceFile" accept="audio/*">
+
+    <button onclick="checkVoice()">
+        Analyse Voice
+    </button>
+
+    <p id="voiceResult"></p>
+
+    <p>
+        Note: Actual AI voice-cloning detection is not
+        connected yet. Uploading a file does not prove
+        whether a voice is real or cloned.
+    </p>
+</section>
+
+<section id="face">
+    <h2>Face Deepfake Protection</h2>
+    <p>
+        Upload an image to prepare for deepfake analysis.
+    </p>
+
+    <input type="file" id="faceFile" accept="image/*">
+
+    <button onclick="checkFace()">
+        Analyse Image
+    </button>
+
+    <p id="faceResult"></p>
+
+    <p>
+        Note: Actual AI deepfake detection is not
+        connected yet. This feature checks image uploads,
+        not a person's identity.
+    </p>
+</section>
+
+<section id="report">
+    <h2>Report a Cyber Scam</h2>
+
+    <textarea id="reportText"
+        placeholder="Describe the suspicious incident"></textarea>
+
+    <button onclick="reportScam()">
+        Submit Report
+    </button>
+
+    <p id="reportResult"></p>
+
+    <p>
+        Do not enter passwords, OTPs, bank details
+        or other sensitive information.
+    </p>
+</section>
+    <section id="admin">
+    <h2>Admin Dashboard</h2>
+    <button onclick="viewReports()">View All Reports</button>
+    <div id="reportList"></div>
+</section>
+
+    <div id="reportList">
+        <p>Click View All Reports to see saved reports.</p>
+    </div>
+</section>
+
+<footer>
+    <p>CyberRakshak | Think Before You Trust</p>
+    <p>Digital Safety Awareness Project</p>
+</footer>
+
+<script src="libs/ort.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
