@@ -1,103 +1,147 @@
-// ONNX Runtime configuration
-ort.env.wasm.wasmPaths = "libs/";
-ort.env.wasm.numThreads = 1;
-// 4. VOICE CLONING - AUDIO PREPROCESSING
 
-async function checkVoice() {
+// CYBERRAKSHAK - MAIN JAVASCRIPT
+
+// 1. URL FRAUD CHECKER
+function checkURL() {
+    const url = document.getElementById("url").value.toLowerCase();
+    const result = document.getElementById("urlResult");
+
+    if (!url.trim()) {
+        result.innerText = "Please enter a website address.";
+        return;
+    }
+
+    const suspicious = [
+        "verify", "login", "claim", "free",
+        "bonus", "otp", "password", "secure"
+    ];
+
+    const found = suspicious.filter(word => url.includes(word));
+
+    result.innerText = found.length
+        ? "Warning signs found: " + found.join(", ") +
+          ". Verify this website independently."
+        : "No common warning signs found. This does not prove safety.";
+}
+
+// 2. SMS FRAUD CHECKER
+function checkSMS() {
+    const sms = document.getElementById("sms").value.toLowerCase();
+    const result = document.getElementById("smsResult");
+
+    if (!sms.trim()) {
+        result.innerText = "Please enter a message.";
+        return;
+    }
+
+    const suspicious = [
+        "share otp", "send otp", "account blocked",
+        "urgent payment", "upi pin", "click this link",
+        "win prize", "bank account blocked"
+    ];
+
+    const found = suspicious.filter(word => sms.includes(word));
+
+    result.innerText = found.length
+        ? "Suspicious phrases found: " + found.join(", ") +
+          ". Do not share personal information."
+        : "No common suspicious phrases found. This does not prove safety.";
+}
+
+// 3. VOICE FILE UPLOAD
+function checkVoice() {
     const file = document.getElementById("voiceFile").files[0];
     const result = document.getElementById("voiceResult");
 
     if (!file) {
-        alert("Please upload an audio file.");
+        result.innerText = "Please upload an audio file.";
         return;
     }
 
-    try {
-        result.innerText = "Processing audio...";
+    result.innerText =
+        "Audio uploaded successfully: " + file.name +
+        ". AI voice-cloning detection is not connected yet.";
+}
 
-        const AudioCtx =
-            window.AudioContext || window.webkitAudioContext;
+// 4. FACE IMAGE UPLOAD
+function checkFace() {
+    const file = document.getElementById("faceFile").files[0];
+    const result = document.getElementById("faceResult");
 
-        const audioContext = new AudioCtx();
-
-        const buffer = await audioContext.decodeAudioData(
-            await file.arrayBuffer()
-        );
-
-        // Convert to mono
-        const mono = new Float32Array(buffer.length);
-
-        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
-            const data = buffer.getChannelData(channel);
-
-            for (let i = 0; i < mono.length; i++) {
-                mono[i] += data[i] / buffer.numberOfChannels;
-            }
-        }
-
-        // Resample to 16 kHz
-        const sourceRate = buffer.sampleRate;
-        const targetRate = 16000;
-
-        const outputLength = Math.floor(
-            mono.length * targetRate / sourceRate
-        );
-
-        const resampled = new Float32Array(outputLength);
-
-        for (let i = 0; i < outputLength; i++) {
-            const position = i * sourceRate / targetRate;
-            const index = Math.floor(position);
-            const fraction = position - index;
-
-            const first = mono[index] || 0;
-            const second = mono[index + 1] || 0;
-
-            resampled[i] = first + fraction * (second - first);
-        }
-
-        // Prepare 3-second sample
-        const sample = new Float32Array(48000);
-        sample.set(resampled.subarray(0, 48000));
-
-        // Normalize audio
-        let mean = 0;
-
-        for (let i = 0; i < sample.length; i++) {
-            mean += sample[i];
-        }
-
-        mean /= sample.length;
-
-        let variance = 0;
-
-        for (let i = 0; i < sample.length; i++) {
-            variance += (sample[i] - mean) ** 2;
-        }
-
-        variance /= sample.length;
-
-        const std = Math.sqrt(variance + 1e-5);
-
-        for (let i = 0; i < sample.length; i++) {
-            sample[i] = (sample[i] - mean) / std;
-        }
-
-        await audioContext.close();
-
-        window.cyberRakshakAudioSample = sample;
-
-        result.innerText =
-            "Audio preprocessing completed successfully!\n" +
-            "File: " + file.name + "\n" +
-            "Format: Mono, 16 kHz\n" +
-            "Sample length: 3 seconds\n" +
-            "AI prediction: Model inference is not connected yet.";
-
-    } catch (error) {
-        result.innerText =
-            "Audio processing failed: " + error.message;
-
-        console.error(error);
+    if (!file) {
+        result.innerText = "Please upload an image.";
+        return;
     }
+
+    result.innerText =
+        "Image uploaded successfully: " + file.name +
+        ". AI deepfake detection is not connected yet.";
+}
+
+// 5. REPORT A SCAM
+function reportScam() {
+    const reportText = document.getElementById("reportText").value.trim();
+    const result = document.getElementById("reportResult");
+
+    if (reportText.length < 10) {
+        result.innerText = "Please enter at least 10 characters.";
+        return;
+    }
+
+    let reports = [];
+
+    try {
+        reports = JSON.parse(localStorage.getItem("cyberReports")) || [];
+        if (!Array.isArray(reports)) reports = [];
+    } catch (error) {
+        reports = [];
+    }
+
+    reports.push({
+        description: reportText,
+        date: new Date().toLocaleString(),
+        status: "Pending Review"
+    });
+
+    localStorage.setItem("cyberReports", JSON.stringify(reports));
+
+    result.innerText = "Your demo report has been saved successfully.";
+    document.getElementById("reportText").value = "";
+}
+
+// 6. ADMIN DASHBOARD
+function viewReports() {
+    const reportList = document.getElementById("reportList");
+
+    let reports = [];
+
+    try {
+        reports = JSON.parse(localStorage.getItem("cyberReports")) || [];
+        if (!Array.isArray(reports)) reports = [];
+    } catch (error) {
+        reports = [];
+    }
+
+    if (reports.length === 0) {
+        reportList.innerText = "No reports found.";
+        return;
+    }
+
+    reportList.innerHTML = "";
+
+    reports.forEach((report, index) => {
+        const item = document.createElement("div");
+        const heading = document.createElement("h3");
+        const description = document.createElement("p");
+        const date = document.createElement("p");
+        const status = document.createElement("p");
+
+        heading.textContent = "Report " + (index + 1);
+        description.textContent = "Description: " + report.description;
+        date.textContent = "Date: " + report.date;
+        status.textContent = "Status: " + report.status;
+
+        item.append(heading, description, date, status);
+        reportList.appendChild(item);
+    });
 }
