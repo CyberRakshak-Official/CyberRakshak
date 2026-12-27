@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberRakshak</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,46 +18,164 @@
 <nav>
     <a href="#home">Home</a>
     <a href="#tools">Safety Tools</a>
+    <a href="#learn">Learn Cyber Safety</a>
     <a href="#voice">Voice Protection</a>
     <a href="#face">Face Protection</a>
     <a href="#report">Report Scam</a>
     <a href="#admin">Admin</a>
 </nav>
 
+<!-- HOME -->
 <section id="home">
     <h2>Stay Safe in the Digital World</h2>
+
     <p>
-        Protect yourself from online fraud, voice cloning
-        and fake identity manipulation.
+        CyberRakshak is a digital safety awareness platform
+        designed to help users understand and identify
+        common cyber fraud risks.
+    </p>
+
+    <p>
+        It focuses on suspicious website links, fraudulent
+        SMS messages, AI voice cloning and face deepfakes.
+    </p>
+
+    <h3>What is CyberRakshak?</h3>
+
+    <p>
+        CyberRakshak combines rule-based checking tools,
+        cyber safety information and a demonstration
+        reporting system to promote safe digital behaviour.
     </p>
 </section>
 
+<!-- SAFETY TOOLS -->
 <section id="tools">
     <h2>Cyber Safety Tools</h2>
 
     <h3>URL Checker</h3>
+    <p>
+        Check a website address for common suspicious
+        words and warning signs.
+    </p>
+
     <input id="url" placeholder="Enter website link">
     <button onclick="checkURL()">Check URL</button>
     <p id="urlResult"></p>
 
     <h3>SMS Checker</h3>
+    <p>
+        Check a message for common scam-related phrases
+        such as OTP requests and urgent payment demands.
+    </p>
+
     <textarea id="sms"
         placeholder="Paste suspicious message"></textarea>
     <button onclick="checkSMS()">Check Message</button>
     <p id="smsResult"></p>
+
+    <p>
+        Note: These tools use predefined rules and keywords.
+        A result cannot guarantee that a website or message
+        is safe or fraudulent.
+    </p>
 </section>
 
+<!-- LEARN CYBER SAFETY -->
+<section id="learn">
+    <h2>Learn Cyber Safety</h2>
+
+    <p>
+        Learn about common online threats, how cyber fraud
+        happens and how you can protect yourself.
+    </p>
+
+    <h3>1. URL Fraud and Phishing Websites</h3>
+    <p>
+        URL fraud involves misleading website addresses
+        designed to trick users into visiting fake websites.
+        These websites may imitate banks, shopping platforms
+        or other trusted services.
+    </p>
+    <p><b>Warning signs:</b> Misspelled domain names,
+        unexpected login requests, suspicious links and
+        offers that seem too good to be true.</p>
+    <p><b>Prevention:</b> Check website addresses carefully,
+        avoid unknown links and use official websites.</p>
+
+    <h3>2. SMS Fraud and Phishing Messages</h3>
+    <p>
+        SMS fraud occurs when scammers send fake messages
+        pretending to be banks, delivery companies or
+        government organisations.
+    </p>
+    <p><b>Warning signs:</b> Fake account-blocking alerts,
+        unexpected prize messages, urgent payment demands
+        and requests to share OTPs.</p>
+    <p><b>Prevention:</b> Never share OTPs, UPI PINs or
+        passwords. Verify messages using official channels.</p>
+
+    <h3>3. AI Voice Cloning</h3>
+    <p>
+        AI voice cloning is a technology that can imitate
+        a person's voice using audio samples. Criminals may
+        misuse cloned voices to make fake emergency calls
+        or request money while pretending to be someone
+        familiar.
+    </p>
+    <p><b>Warning signs:</b> Unexpected urgent money
+        requests, unusual calls and pressure to act quickly.</p>
+    <p><b>Prevention:</b> Call the person back using a
+        known number and verify unusual requests directly.</p>
+
+    <h3>4. Face Deepfake Technology</h3>
+    <p>
+        Face deepfakes use artificial intelligence to
+        manipulate or replace a person's face in images
+        and videos. Such content can be misused to spread
+        misinformation, impersonate people or damage
+        reputations.
+    </p>
+    <p><b>Warning signs:</b> Unusual facial movements,
+        inconsistent lighting and suspicious video sources.
+    </p>
+    <p><b>Prevention:</b> Verify the original source,
+        check information from trusted sources and avoid
+        sharing unverified videos.</p>
+
+    <h3>5. Cyber Scam Reporting</h3>
+    <p>
+        Cyber scam reporting allows people to describe
+        suspicious online activities and keep a record
+        of incidents.
+    </p>
+    <p><b>Prevention:</b> Save relevant evidence, avoid
+        contacting suspicious senders and report financial
+        cybercrime promptly through official channels.</p>
+
+    <h3>6. Admin Dashboard</h3>
+    <p>
+        An admin dashboard helps an administrator view
+        reports submitted through the demonstration
+        reporting system.
+    </p>
+    <p>
+        It displays report descriptions, submission dates
+        and their current demonstration status.
+    </p>
+</section>
+
+<!-- VOICE PROTECTION -->
 <section id="voice">
     <h2>Voice Cloning Protection</h2>
+
     <p>
         Upload an audio recording for voice safety analysis.
     </p>
 
     <input type="file" id="voiceFile" accept="audio/*">
 
-    <button onclick="checkVoice()">
-        Analyse Voice
-    </button>
+    <button onclick="checkVoice()">Analyse Voice</button>
 
     <p id="voiceResult"></p>
 
@@ -66,36 +186,40 @@
     </p>
 </section>
 
+<!-- FACE PROTECTION -->
 <section id="face">
     <h2>Face Deepfake Protection</h2>
+
     <p>
         Upload an image to prepare for deepfake analysis.
     </p>
 
     <input type="file" id="faceFile" accept="image/*">
 
-    <button onclick="checkFace()">
-        Analyse Image
-    </button>
+    <button onclick="checkFace()">Analyse Image</button>
 
     <p id="faceResult"></p>
 
     <p>
-        Note: Actual AI deepfake detection is not
-        connected yet. This feature checks image uploads,
-        not a person's identity.
+        Note: Actual AI deepfake detection is not connected
+        yet. This feature checks image uploads, not a
+        person's identity.
     </p>
 </section>
 
+<!-- REPORT SCAM -->
 <section id="report">
     <h2>Report a Cyber Scam</h2>
+
+    <p>
+        Describe a suspicious online incident using
+        the form below.
+    </p>
 
     <textarea id="reportText"
         placeholder="Describe the suspicious incident"></textarea>
 
-    <button onclick="reportScam()">
-        Submit Report
-    </button>
+    <button onclick="reportScam()">Submit Report</button>
 
     <p id="reportResult"></p>
 
@@ -103,24 +227,88 @@
         Do not enter passwords, OTPs, bank details
         or other sensitive information.
     </p>
+
+    <p>
+        For official cybercrime reporting in India, visit
+        <a href="https://cybercrime.gov.in/" target="_blank">
+            National Cyber Crime Reporting Portal
+        </a>
+        or call 1930 for financial cybercrime assistance.
+    </p>
 </section>
-    <section id="admin">
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin">
     <h2>Admin Dashboard</h2>
+
     <button onclick="viewReports()">View All Reports</button>
-    <div id="reportList"></div>
-</section>
 
     <div id="reportList">
         <p>Click View All Reports to see saved reports.</p>
     </div>
 </section>
 
+<!-- ADVANTAGES -->
+<section id="advantages">
+    <h2>Advantages of CyberRakshak</h2>
+    <ul>
+        <li>Promotes awareness about cyber fraud.</li>
+        <li>Provides simple URL and SMS checking tools.</li>
+        <li>Explains modern threats such as voice cloning
+            and face deepfakes.</li>
+        <li>Provides a demonstration scam reporting system.</li>
+        <li>Encourages safer online behaviour.</li>
+    </ul>
+</section>
+
+<!-- LIMITATIONS -->
+<section id="limitations">
+    <h2>Limitations</h2>
+    <ul>
+        <li>URL and SMS checks use predefined keywords.</li>
+        <li>They cannot identify every type of cyber fraud.</li>
+        <li>AI voice and face detection are not connected yet.</li>
+        <li>Reports are saved locally in the browser.</li>
+        <li>The admin dashboard is a demonstration feature,
+            not a secure multi-user administration system.</li>
+    </ul>
+</section>
+
+<!-- SAFETY TIPS -->
+<section id="tips">
+    <h2>Important Cyber Safety Tips</h2>
+    <ul>
+        <li>Never share your OTP or UPI PIN.</li>
+        <li>Do not click unknown or suspicious links.</li>
+        <li>Use strong and unique passwords.</li>
+        <li>Enable two-factor authentication.</li>
+        <li>Verify emergency money requests by calling back.</li>
+        <li>Do not trust every image, audio recording or video.</li>
+        <li>Report suspicious financial activity immediately.</li>
+    </ul>
+</section>
+
+<!-- FUTURE SCOPE -->
+<section id="future">
+    <h2>Future Scope</h2>
+    <ul>
+        <li>Integration of an AI voice-cloning detection model.</li>
+        <li>Integration of an AI face deepfake detection model.</li>
+        <li>Support for additional Indian languages.</li>
+        <li>Improved cyber fraud detection techniques.</li>
+        <li>A secure centralised reporting system.</li>
+        <li>Mobile-friendly application development.</li>
+    </ul>
+</section>
+
 <footer>
     <p>CyberRakshak | Think Before You Trust</p>
     <p>Digital Safety Awareness Project</p>
+    <p>Learn. Verify. Protect.</p>
 </footer>
 
 <script src="libs/ort.min.js"></script>
 <script src="script.js"></script>
+
 </body>
 </html>
