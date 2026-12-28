@@ -214,3 +214,7 @@ function viewReports() {
         reportList.appendChild(item);
     });
 }
+function startWebsite() {
+    document.querySelector(".cover-page").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+}
