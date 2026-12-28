@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Safety Tools - CyberRakshak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>CyberRakshak</h1>
+    <p>Your Digital Safety Partner</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Safety Tools</a>
+    <a href="voice.html">Voice Protection</a>
+    <a href="face.html">Face Protection</a>
+    <a href="report.html">Report Scam</a>
+</nav>
+
+<section>
+    <h2>Safety Tools</h2>
+    <p>Check suspicious links and messages before trusting them.</p>
+
+    <h3>URL Safety Checker</h3>
+    <input type="text" id="url" placeholder="Enter website URL">
+    <button onclick="checkURL()">Check URL</button>
+    <p id="urlResult"></p>
+
+    <hr>
+
+    <h3>SMS Fraud Checker</h3>
+    <textarea id="sms" placeholder="Paste suspicious SMS here"></textarea>
+    <button onclick="checkSMS()">Check SMS</button>
+    <p id="smsResult"></p>
+</section>
+
+<footer>
+    <p>Think Before You Trust. Stay Safe, Stay Secure.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
