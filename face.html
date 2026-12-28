@@ -1,10 +1,13 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Face Protection - CyberRakshak</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
@@ -21,21 +24,178 @@
 </nav>
 
 <section>
-    <h2>Face Protection</h2>
-    <p>Learn how deepfake images can be used to create fake identities.</p>
+    <h2>AI Face Deepfake Detection</h2>
 
-    <h3>Upload an Image</h3>
-    <input type="file" id="faceFile" accept="image/*">
-    <button onclick="checkFace()">Check Image</button>
-    <p id="faceResult"></p>
+    <p>
+        Upload an image to check whether the AI model
+        classifies it as Realism or Deepfake.
+    </p>
 
-    <p><b>Note:</b> Actual AI deepfake detection is currently a work in progress.</p>
+    <h3>Upload Image</h3>
+
+    <input
+        type="file"
+        id="faceFile"
+        accept="image/*"
+    >
+
+    <br><br>
+
+    <img
+        id="facePreview"
+        alt="Uploaded image preview"
+        style="display:none; max-width:250px; max-height:250px;"
+    >
+
+    <br><br>
+
+    <button id="checkFaceBtn">
+        Check Image
+    </button>
+
+    <p id="faceResult">
+        Select an image to begin.
+    </p>
+
+    <p id="faceStatus"></p>
+
+    <p>
+        <b>Important:</b> AI detection is an estimate.
+        It cannot guarantee whether an image is genuine or fake.
+    </p>
 </section>
 
 <footer>
     <p>Think Before You Trust. Stay Safe, Stay Secure.</p>
 </footer>
 
-<script src="script.js"></script>
+<script type="module">
+
+import { pipeline } from
+"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
+const MODEL_ID =
+"onnx-community/Deep-Fake-Detector-v2-Model-ONNX";
+
+let detector = null;
+
+const fileInput = document.getElementById("faceFile");
+const preview = document.getElementById("facePreview");
+const button = document.getElementById("checkFaceBtn");
+const resultBox = document.getElementById("faceResult");
+const statusBox = document.getElementById("faceStatus");
+
+let selectedImageURL = null;
+
+fileInput.addEventListener("change", function () {
+
+    const file = fileInput.files[0];
+
+    resultBox.innerText = "";
+    statusBox.innerText = "";
+
+    if (!file) {
+        preview.style.display = "none";
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        resultBox.innerText = "Please select a valid image.";
+        fileInput.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    if (selectedImageURL) {
+        URL.revokeObjectURL(selectedImageURL);
+    }
+
+    selectedImageURL = URL.createObjectURL(file);
+
+    preview.src = selectedImageURL;
+    preview.style.display = "block";
+
+    resultBox.innerText = "Image uploaded successfully.";
+});
+
+button.addEventListener("click", async function () {
+
+    if (!fileInput.files[0]) {
+        resultBox.innerText = "Please upload an image first.";
+        return;
+    }
+
+    button.disabled = true;
+    resultBox.innerText = "";
+    statusBox.innerText = "Loading AI model...";
+
+    try {
+
+        if (!detector) {
+
+            detector = await pipeline(
+                "image-classification",
+                MODEL_ID,
+                {
+                    dtype: "q4f16"
+                }
+            );
+        }
+
+        statusBox.innerText = "Analysing image. Please wait...";
+
+        const predictions = await detector(selectedImageURL);
+
+        if (!predictions || predictions.length === 0) {
+            throw new Error("The model returned no predictions.");
+        }
+
+        const best = predictions[0];
+
+        const label = best.label;
+        const score = (best.score * 100).toFixed(2);
+
+        if (label.toLowerCase().includes("deepfake")) {
+
+            resultBox.innerText =
+                "AI RESULT: Classified as DEEPFAKE\n" +
+                "Model score: " + score + "%";
+
+        } else if (
+            label.toLowerCase().includes("realism") ||
+            label.toLowerCase().includes("real")
+        ) {
+
+            resultBox.innerText =
+                "AI RESULT: Classified as REALISM\n" +
+                "Model score: " + score + "%";
+
+        } else {
+
+            resultBox.innerText =
+                "AI RESULT: " + label +
+                "\nModel score: " + score + "%";
+        }
+
+        statusBox.innerText =
+            "Analysis completed. This is an AI model estimate, not proof.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        resultBox.innerText =
+            "AI detection failed. Please check your internet connection and try again.";
+
+        statusBox.innerText =
+            "Error: " + error.message;
+    }
+
+    button.disabled = false;
+
+});
+
+</script>
+
 </body>
 </html>
