@@ -124,6 +124,124 @@ footer {
         font-size: 34px;
         letter-spacing: 3px;
     }
+    
+/* MOBILE FRIENDLY DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+        font-size: 15px;
+    }
+
+    header {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 8px;
+    }
+
+    nav a {
+        margin: 0;
+        padding: 7px 5px;
+        font-size: 13px;
+    }
+
+    section {
+        width: auto;
+        margin: 14px 10px;
+        padding: 18px 14px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        max-width: 100%;
+        padding: 11px;
+        font-size: 14px;
+    }
+
+    input[type="file"] {
+        font-size: 12px;
+    }
+
+    button {
+        max-width: 100%;
+        padding: 11px 17px;
+        margin: 5px 0;
+    }
+
+    img,
+    video,
+    audio {
+        max-width: 100%;
+    }
+
+    .cover-page {
+        min-height: 100vh;
+        padding: 25px 15px;
+    }
+
+    .cover-content h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    .cover-content h2 {
+        font-size: 20px;
+    }
+
+    .cover-content p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .cover-icon {
+        font-size: 60px;
+    }
+
+    footer {
+        padding: 15px 10px;
+        font-size: 13px;
+    }
+}
+
 
     .cover-content h2 {
         font-size: 21px;
