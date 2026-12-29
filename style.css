@@ -252,7 +252,24 @@ footer {
         font-size: 17px;
         letter-spacing: 2px;
     }
+@media screen and (max-width: 600px) {
+    .admin-section {
+        width: calc(100% - 20px);
+        max-width: none;
+        padding: 24px 16px;
+        margin: 15px auto;
+    }
 
+    #reportList {
+        width: 100%;
+        overflow-x: auto;
+        overflow-wrap: anywhere;
+    }
+
+    #reportList button {
+        max-width: 100%;
+    }
+}
     .start-btn {
         padding: 13px 25px;
     }
