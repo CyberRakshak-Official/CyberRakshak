@@ -1,4 +1,10 @@
 
+/* CYBERRAKSHAK - MAIN DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -27,6 +33,7 @@ nav a {
 
 section {
     background: white;
+    width: calc(100% - 30px);
     margin: 25px auto;
     padding: 25px;
     max-width: 850px;
@@ -41,6 +48,12 @@ input, textarea {
     width: 95%;
     padding: 12px;
     margin: 10px 0;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
 }
 
 button {
@@ -50,6 +63,7 @@ button {
     padding: 12px 20px;
     cursor: pointer;
     border-radius: 6px;
+    font-size: 15px;
 }
 
 footer {
@@ -58,7 +72,8 @@ footer {
     text-align: center;
     padding: 20px;
 }
-/* CYBERRAKSHAK COVER PAGE */
+
+/* COVER PAGE */
 
 .cover-page {
     min-height: 100vh;
@@ -68,7 +83,6 @@ footer {
     align-items: center;
     text-align: center;
     padding: 40px 20px;
-    box-sizing: border-box;
     color: white;
 }
 
@@ -119,32 +133,23 @@ footer {
     font-size: 14px;
 }
 
-@media (max-width: 600px) {
-    .cover-content h1 {
-        font-size: 34px;
-        letter-spacing: 3px;
-    }
-    
-/* MOBILE FRIENDLY DESIGN */
+/* MOBILE RESPONSIVE DESIGN */
 
-* {
-    box-sizing: border-box;
-}
-
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
 
     body {
         width: 100%;
         overflow-x: hidden;
-        font-size: 15px;
+        font-size: 16px;
     }
 
     header {
-        padding: 20px 12px;
+        padding: 20px 10px;
     }
 
     header h1 {
-        font-size: 26px;
+        font-size: 27px;
+        margin: 5px 0;
     }
 
     header p {
@@ -155,56 +160,58 @@ footer {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
-        padding: 12px 8px;
+        gap: 8px;
+        padding: 12px 5px;
     }
 
     nav a {
         margin: 0;
-        padding: 7px 5px;
+        padding: 8px 6px;
         font-size: 13px;
     }
 
     section {
-        width: auto;
-        margin: 14px 10px;
-        padding: 18px 14px;
+        width: calc(100% - 20px);
+        max-width: none;
+        margin: 15px auto;
+        padding: 22px 16px;
         border-radius: 10px;
     }
 
-    h1 {
-        font-size: 27px;
+    section h2 {
+        font-size: 24px;
     }
 
-    h2 {
-        font-size: 21px;
+    section h3 {
+        font-size: 19px;
+        margin-top: 22px;
     }
 
-    h3 {
-        font-size: 17px;
-    }
-
-    p {
+    section p {
+        font-size: 16px;
         line-height: 1.6;
     }
 
     input,
     textarea,
     select {
+        display: block;
         width: 100%;
         max-width: 100%;
-        padding: 11px;
-        font-size: 14px;
+        padding: 13px;
+        margin: 12px 0;
+        font-size: 16px;
     }
 
     input[type="file"] {
-        font-size: 12px;
+        font-size: 14px;
     }
 
     button {
-        max-width: 100%;
-        padding: 11px 17px;
-        margin: 5px 0;
+        display: inline-block;
+        padding: 13px 20px;
+        margin: 8px 0;
+        font-size: 16px;
     }
 
     img,
@@ -213,18 +220,27 @@ footer {
         max-width: 100%;
     }
 
+    footer {
+        padding: 16px 10px;
+        font-size: 14px;
+    }
+
     .cover-page {
         min-height: 100vh;
         padding: 25px 15px;
     }
 
+    .cover-icon {
+        font-size: 60px;
+    }
+
     .cover-content h1 {
-        font-size: 32px;
+        font-size: 34px;
         letter-spacing: 2px;
     }
 
     .cover-content h2 {
-        font-size: 20px;
+        font-size: 21px;
     }
 
     .cover-content p {
@@ -232,18 +248,12 @@ footer {
         line-height: 1.6;
     }
 
-    .cover-icon {
-        font-size: 60px;
+    .cover-content h3 {
+        font-size: 17px;
+        letter-spacing: 2px;
     }
 
-    footer {
-        padding: 15px 10px;
-        font-size: 13px;
-    }
-}
-
-
-    .cover-content h2 {
-        font-size: 21px;
+    .start-btn {
+        padding: 13px 25px;
     }
 }
